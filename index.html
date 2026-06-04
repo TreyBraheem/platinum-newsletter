@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Newsletter Template — The Loan Atlas Platinum</title>
+<style>
+  /* ── RESET & BASE ─────────────────────────────────────────── */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f0ede6;
+    font-family: 'Georgia', serif;
+    color: #2a2a2a;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── PAGE WRAPPER ─────────────────────────────────────────── */
+  .page {
+    max-width: 760px;
+    margin: 32px auto;
+    background: #faf8f3;
+    border: 1px solid #d8d2c4;
+    box-shadow: 0 2px 18px rgba(0,0,0,0.10);
+  }
+
+  /* ── HEADER ───────────────────────────────────────────────── */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px 32px 18px;
+    border-bottom: 2px solid #2a2a2a;
+  }
+
+  .header-date {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    text-align: right;
+    margin-bottom: 4px;
+  }
+
+  .masthead {
+    flex: 1;
+  }
+
+  .masthead-title {
+    font-family: 'Georgia', serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.5px;
+    color: #1a1a1a;
+  }
+
+  .masthead-title span {
+    color: #c8a96e; /* gold accent */
+  }
+
+  .masthead-subtitle {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 4px;
+    border-top: 1px solid #ccc;
+    padding-top: 4px;
+  }
+
+  /* ── LO PROFILE BLOCK ─────────────────────────────────────── */
+  .lo-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    min-width: 210px;
+  }
+
+  .lo-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #d8d2c4;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .lo-info {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #2a2a2a;
+  }
+
+  .lo-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* ── BODY LAYOUT ──────────────────────────────────────────── */
+  .body-wrap {
+    padding: 0 32px 32px;
+  }
+
+  /* ── SECTION DIVIDER ──────────────────────────────────────── */
+  .section-label {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #888;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4px;
+    margin: 28px 0 14px;
+  }
+
+  /* ── LEAD STORY (two-column) ──────────────────────────────── */
+  .lead-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .lead-story .story-text h2 {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+  }
+
+  .lead-story .story-text p {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  /* ── INLINE IMAGE ─────────────────────────────────────────── */
+  .story-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: #d8d2c4;
+    display: block;
+    margin: 12px 0;
+  }
+
+  .image-placeholder {
+    width: 100%;
+    height: 160px;
+    background: #ddd8cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #999;
+    margin: 12px 0;
+  }
+
+  /* ── PERSONAL SECTION ─────────────────────────────────────── */
+  .personal-section {
+    background: #f0ede6;
+    border-left: 3px solid #c8a96e;
+    padding: 18px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  .personal-section .label {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c8a96e;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .personal-section p {
+    color: #555;
+    font-style: italic;
+  }
+
+  /* ── TWO-COLUMN CONTENT ROW ───────────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 4px;
+  }
+
+  .two-col.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  /* ── CONTENT BLOCK ────────────────────────────────────────── */
+  .content-block h3 {
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+    line-height: 1.2;
+  }
+
+  .content-block p {
+    font-size: 13.5px;
+    margin-bottom: 9px;
+  }
+
+  .content-block ul {
+    padding-left: 18px;
+    margin-bottom: 9px;
+  }
+
+  .content-block ul li {
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+
+  /* ── DID YOU KNOW CALLOUT ─────────────────────────────────── */
+  .did-you-know {
+    background: #f0ede6;
+    padding: 22px 26px;
+    margin: 24px 0 0;
+  }
+
+  .did-you-know .dyk-title {
+    font-family: 'Georgia', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.1;
+  }
+
+  .did-you-know .dyk-number {
+    font-size: 48px;
+    font-weight: 900;
+    color: #c8a96e;
+    opacity: 0.4;
+    line-height: 1;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  .did-you-know .dyk-body {
+    font-size: 14px;
+    color: #2a2a2a;
+    margin-top: 10px;
+  }
+
+  /* ── BOOK / PODCAST REVIEW BLOCK ─────────────────────────── */
+  .review-block {
+    border: 1.5px solid #2a2a2a;
+    padding: 18px 20px;
+  }
+
+  .review-block .review-label {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #1a1a1a;
+    border-bottom: 1px solid #2a2a2a;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+
+  .review-block h4 {
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .review-block p {
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+
+  /* ── RECIPE BLOCK ─────────────────────────────────────────── */
+  .recipe-block {
+    font-size: 13.5px;
+  }
+
+  .recipe-block h3 {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .recipe-block ul {
+    padding-left: 16px;
+    margin-bottom: 12px;
+  }
+
+  .recipe-block ul li {
+    margin-bottom: 3px;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────────── */
+  .footer {
+    background: #1a1a1a;
+    color: #ccc;
+    padding: 24px 32px;
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .footer-logo {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+
+  .footer-logo span { color: #c8a96e; }
+
+  .footer-divider {
+    width: 1px;
+    height: 60px;
+    background: #444;
+    flex-shrink: 0;
+  }
+
+  .footer-info {
+    flex: 1;
+  }
+
+  .footer-quote {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 6px;
+  }
+
+  .footer-unsubscribe {
+    font-size: 10px;
+    color: #666;
+    margin-top: 10px;
+  }
+
+  /* ── HORIZONTAL RULE ──────────────────────────────────────── */
+  hr.section-rule {
+    border: none;
+    border-top: 1px solid #d8d2c4;
+    margin: 28px 0;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- HEADER                                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="header">
+    <div class="masthead">
+      <div class="header-date">{{MONTH YEAR}}</div>
+      <div class="masthead-title">Home<span>&amp;</span><br>Money</div>
+      <div class="masthead-subtitle">Newsletter — Lifestyle meets dollars and cents</div>
+    </div>
+    <div class="lo-profile">
+      <!-- Replace src with LO headshot URL -->
+      <div class="lo-avatar" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#999;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;">Photo</div>
+      <div class="lo-info">
+        <strong>{{LO FULL NAME}}</strong>
+        {{LO Title / Company}}<br>
+        {{Phone Number}}<br>
+        NMLS {{NMLS#}}<br>
+        {{Email Address}}
+      </div>
+    </div>
+  </div><!-- /header -->
+
+
+  <div class="body-wrap">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SECTION 1 — PERSONAL NOTE / LEAD STORY                 -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="section-label">From My Desk</div>
+
+    <div class="lead-story">
+      <div class="story-text">
+        <h2>{{PERSONAL STORY HEADLINE}}</h2>
+        <p>{{Opening paragraph — personal story, observation, or something happening in the LO's life. 2-4 sentences. First person. Warm and real.}}</p>
+        <div class="image-placeholder">[ Image — community, seasonal, or personal ]</div>
+        <p>{{Continue the story or observation. Connect naturally to the market note or a broader point about homeownership, time, or money. Keep it human.}}</p>
+      </div>
+      <div class="story-text">
+        <p>{{Second column continuation — finish the lead story or pivot into what this month means for your clients. Think of it as the "so what" of the personal section.}}</p>
+        <div class="image-placeholder">[ Image — home, neighborhood, or lifestyle ]</div>
+        <p>{{Closing thought on this section. Low friction. No hard sell. End with a sense of warmth.}}</p>
+      </div>
+    </div>
+
+    <!-- LO PERSONAL PLACEHOLDER (LO fills this in) -->
+    <div class="personal-section">
+      <div class="label">From {{LO First Name}} — This Month</div>
+      <p>{{[LO TO COMPLETE] — Add a personal note here: something happening in your life, a trip you took, a family moment, something you're excited about or grateful for. 3-5 sentences in your own voice. This is the part only you can write.}}</p>
+    </div>
+
+    <hr class="section-rule">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SECTION 2 — THE MARKETS                                 -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="section-label">The Markets — Rate Report</div>
+
+    <div class="two-col">
+      <div class="content-block">
+        <h3>Rate Report</h3>
+        <p>{{Rate update — plain English, no jargon. Lead with what changed and what it means for buyers and homeowners. Source your data. 3-4 sentences max.}}</p>
+        <p>{{Second paragraph — brief context. Is this a trend or a moment? What should your readers be thinking about? Keep it advisory, not alarmist.}}</p>
+      </div>
+      <div class="content-block">
+        <div class="image-placeholder">[ Image — neighborhood aerial, housing market visual ]</div>
+        <p>{{One additional thought on the market — local angle if possible, or a note on what this means for their specific situation. Invite them to reach out.}}</p>
+      </div>
+    </div>
+
+    <hr class="section-rule">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SECTION 3 — YOUR KITCHEN / RECIPE                       -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="section-label">Your Kitchen</div>
+
+    <div class="two-col">
+      <div class="recipe-block content-block">
+        <h3>{{Recipe Name}}<br><em>"{{Nickname or subtitle}}"</em></h3>
+        <ul>
+          <li>{{ingredient}}</li>
+          <li>{{ingredient}}</li>
+          <li>{{ingredient}}</li>
+          <li>{{ingredient}}</li>
+          <li>{{ingredient}}</li>
+          <li>{{ingredient}}</li>
+          <li>{{ingredient}}</li>
+          <li>{{ingredient}}</li>
+        </ul>
+      </div>
+      <div class="recipe-block content-block">
+        <p>{{Recipe instructions — conversational, readable. 3-4 short paragraphs. Write it like a friend is telling you how to make it, not a cooking textbook.}}</p>
+        <p>{{Continue instructions.}}</p>
+        <p style="font-family:Georgia,serif;font-style:italic;font-size:16px;margin-top:10px;">Bon Appétit</p>
+      </div>
+    </div>
+
+    <hr class="section-rule">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SECTION 4 — BOOK REVIEW + PODCAST PICK                 -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="section-label">Read &amp; Listen</div>
+
+    <div class="two-col">
+      <div class="review-block">
+        <div class="review-label">Book Review</div>
+        <h4>{{Book Title}} by {{Author}}</h4>
+        <p>{{2-3 sentences on what the book is about and why it's worth reading. Keep it personal — why does the LO like it or why is it relevant this month? Not a plot summary, a recommendation.}}</p>
+        <p>{{One final line — where to find it or a line that captures its spirit.}}</p>
+      </div>
+      <div class="review-block">
+        <div class="review-label">Podcast Pick</div>
+        <h4>{{Podcast Name}}</h4>
+        <p>{{Episode or series recommendation. What's it about? Why is it worth a listen this month? 2-3 sentences.}}</p>
+        <p>{{Where to find it — Apple, Spotify, or direct link.}}</p>
+      </div>
+    </div>
+
+    <hr class="section-rule">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SECTION 5 — HACKS (AI / LONGEVITY / TECH / LIFE)       -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="section-label">This Month's Hacks</div>
+
+    <div class="two-col">
+      <div class="content-block">
+        <h3>{{AI Hack or Tech Tip Title}}</h3>
+        <p>{{Describe a useful AI tool, app, or workflow tip. 3-4 sentences. Practical and specific — what is it, how does it work, why does it matter for a busy professional.}}</p>
+        <p>{{Optional second paragraph with a pro tip or how to get started.}}</p>
+      </div>
+      <div class="content-block">
+        <h3>{{Longevity / Life / Health Hack Title}}</h3>
+        <p>{{A habit, study, or practice worth trying. 3-4 sentences. Keep it grounded and useful, not preachy. Something you'd actually tell a friend.}}</p>
+        <p>{{Optional follow-up — where to learn more or a simple action step.}}</p>
+      </div>
+    </div>
+
+    <hr class="section-rule">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SECTION 6 — TRAVEL IDEAS                               -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="section-label">Travel Ideas</div>
+
+    <div class="two-col">
+      <div class="content-block">
+        <h3>{{Destination or Trip Type}}</h3>
+        <p>{{Brief travel recommendation — a destination, a season to visit, a type of trip worth considering. 3-4 sentences. Personal angle if possible.}}</p>
+        <p>{{One practical tip — best time to go, a specific hotel or area, or a hidden gem.}}</p>
+      </div>
+      <div class="content-block">
+        <div class="image-placeholder">[ Image — destination or travel lifestyle ]</div>
+        <p>{{One more thought on the travel idea, or pivot to a travel hack, packing tip, or quick resource.}}</p>
+      </div>
+    </div>
+
+    <hr class="section-rule">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SECTION 7 — DID YOU KNOW                               -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="did-you-know">
+      <div style="display:flex;align-items:flex-start;gap:16px;">
+        <div>
+          <div class="dyk-title">Did you<br>know?</div>
+          <div style="font-size:40px;color:#c8a96e;opacity:0.35;font-weight:900;line-height:1;">???</div>
+        </div>
+        <div class="dyk-body">
+          <p>{{Interesting fact — housing, money, health, science, or life. Keep it surprising and specific. One fact that makes the reader think "huh, I didn't know that." Source it if you can.}}</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body-wrap -->
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- FOOTER                                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="footer">
+    <div class="footer-logo">Home<span>&amp;</span><br>Money</div>
+    <div class="footer-divider"></div>
+    <div class="footer-info">
+      <div>{{LO Full Name}} &nbsp;|&nbsp; NMLS {{NMLS#}} &nbsp;|&nbsp; {{Company Name}}</div>
+      <div>{{Phone}} &nbsp;|&nbsp; {{Email}} &nbsp;|&nbsp; {{Website}}</div>
+      <div class="footer-quote">"{{Optional closing quote — something meaningful, not cheesy.}}"</div>
+      <div class="footer-unsubscribe">You are receiving this because you are a valued client or referral partner. To unsubscribe, reply with "unsubscribe" or click here.</div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>
